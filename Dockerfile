@@ -6,10 +6,10 @@
 # ---------------------------------------------------------------
 
 # --- Stage 1: frontend assets ---
-FROM node:22-alpine AS assets
+FROM node:22-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json* ./
-RUN npm ci
+RUN npm ci || (rm -f package-lock.json && npm install --no-audit --no-fund)
 COPY . .
 RUN npm run build
 
