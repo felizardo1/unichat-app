@@ -1,0 +1,28 @@
+@startuml
+!include _style.iuml
+title B) Question answering
+|Student|
+start
+:Submit question;
+|Chat Module|
+:Receive question;
+|MySQL|
+:FULLTEXT search\non document_chunks;
+|Chat Module|
+if (Relevant chunks found?) then (yes)
+  :Build prompt\n(chunks + question);
+  |DeepSeek API|
+  :Generate answer;
+  |Chat Module|
+  :Save answer in messages;
+  |Student|
+  :Read answer;
+else (no)
+  |Chat Module|
+  :Create pending_question;
+  :Notify administrator;
+  |Student|
+  :See "pending" message;
+endif
+stop
+@enduml

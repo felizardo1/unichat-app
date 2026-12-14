@@ -1,0 +1,20 @@
+@startuml
+!include _style.iuml
+title A) Document ingestion
+|Administrator|
+start
+:Upload PDF file;
+|Document Module|
+if (File is a valid PDF?) then (yes)
+  :Extract text\n(smalot/pdfparser);
+  :Split text into chunks;
+  |MySQL|
+  :Store chunks in document_chunks\n(FULLTEXT index updated);
+  |Administrator|
+  :See "Document processed";
+else (no)
+  |Administrator|
+  :See error message;
+endif
+stop
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Student" as S
+rectangle "UniChat App" {
+  usecase "Submit question" as UC1
+  usecase "Generate answer from\ndocument context" as UC8
+  usecase "Read answer" as UC2
+  usecase "View chat history" as UC3
+  usecase "Receive notification" as UC4
+  usecase "Log in / Log out" as UC0
+  usecase "Escalate unanswered\nquestion" as UC9
+  usecase "Respond to pending\nquestions" as UC7
+  usecase "Upload PDF documents" as UC6
+  usecase "Register students" as UC5
+}
+actor "Administrator" as A
+actor "DeepSeek API\n<<external system>>" as D
+S -- UC1
+S -- UC2
+S -- UC3
+S -- UC4
+S -- UC0
+UC1 ..> UC8 : <<include>>
+UC9 .> UC1 : <<extend>>
+UC8 -- D
+UC0 -- A
+UC9 -- A
+UC7 -- A
+UC6 -- A
+UC5 -- A
+@enduml

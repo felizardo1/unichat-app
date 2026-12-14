@@ -1,0 +1,69 @@
+@startuml
+!include _style.iuml
+hide circle
+hide methods
+skinparam linetype ortho
+entity users {
+  * id : BIGINT <<PK>>
+  --
+  name : VARCHAR
+  email : VARCHAR <<unique>>
+  password : VARCHAR (hashed)
+  role : ENUM(student, admin)
+  created_at : TIMESTAMP
+}
+entity sessions {
+  * id : VARCHAR <<PK>>
+  --
+  user_id : BIGINT <<FK>>
+  ip_address : VARCHAR
+  last_activity : INT
+}
+entity messages {
+  * id : BIGINT <<PK>>
+  --
+  user_id : BIGINT <<FK>>
+  content : TEXT
+  is_ai : BOOLEAN
+  created_at : TIMESTAMP
+}
+entity pending_questions {
+  * id : BIGINT <<PK>>
+  --
+  user_id : BIGINT <<FK>>
+  question : TEXT
+  answer : TEXT (nullable)
+  status : ENUM(pending, answered)
+  created_at : TIMESTAMP
+}
+entity documents {
+  * id : BIGINT <<PK>>
+  --
+  user_id : BIGINT <<FK>>
+  filename : VARCHAR
+  path : VARCHAR
+  created_at : TIMESTAMP
+}
+entity document_chunks {
+  * id : BIGINT <<PK>>
+  --
+  document_id : BIGINT <<FK>>
+  content : LONGTEXT <<FULLTEXT>>
+  metadata : JSON
+  created_at : TIMESTAMP
+}
+entity notifications {
+  * id : CHAR(36) <<PK>>
+  --
+  notifiable_id : BIGINT <<FK>>
+  type : VARCHAR
+  data : JSON
+  read_at : TIMESTAMP
+}
+users ||--o{ sessions
+users ||--o{ messages
+users ||--o{ pending_questions
+users ||--o{ documents
+users ||--o{ notifications
+documents ||--o{ document_chunks
+@enduml

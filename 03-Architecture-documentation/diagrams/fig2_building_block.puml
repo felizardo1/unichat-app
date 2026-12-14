@@ -1,0 +1,31 @@
+@startuml
+!include _style.iuml
+skinparam componentStyle uml2
+package "Presentation Layer" {
+  [User Interface\n(Blade + Tailwind CSS)] as UI
+}
+package "Application Layer (Laravel)" {
+  [Auth Module\n(Laravel Breeze)] as AUTH
+  [Document Module] as DOC
+  [Chat Module] as CHAT
+  [Notification Module\n(Laravel Notifications)] as NOTIF
+  [Retrieval Service\n(MySQL FULLTEXT)] as RET
+  [DeepSeek Client\n(Laravel HTTP Client)] as CLIENT
+}
+[smalot/pdfparser\n<<library>>] as PDF
+database "MySQL\n----\nusers, sessions\nmessages\ndocuments, document_chunks\npending_questions\nnotifications" as DB
+cloud "DeepSeek API\n<<external>>" as DS
+
+UI --> AUTH
+UI --> DOC
+UI --> CHAT
+DOC --> PDF : extract text
+CHAT --> RET : find chunks
+CHAT --> CLIENT : prompt
+CHAT --> NOTIF : escalate
+CLIENT --> DS : HTTPS / JSON
+AUTH --> DB
+DOC --> DB : store chunks
+RET --> DB : FULLTEXT query
+NOTIF --> DB
+@enduml
