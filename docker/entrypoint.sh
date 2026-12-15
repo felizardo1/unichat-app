@@ -3,10 +3,21 @@
 # waits for MySQL, runs migrations and seeds demo data on first start.
 set -e
 
+# Wait for MySQL using PHP's own driver (pdo_mysql), the same one Laravel uses.
+# The MariaDB "mysqladmin" client in this image cannot log in to MySQL 8.
 echo "Waiting for MySQL at ${DB_HOST}:${DB_PORT:-3306}..."
-until mysqladmin ping -h"${DB_HOST}" -P"${DB_PORT:-3306}" -u"${DB_USERNAME}" -p"${DB_PASSWORD}" --silent; do
-  sleep 2
+until php -r '
+  try {
+    new PDO("mysql:host=" . getenv("DB_HOST") . ";port=" . (getenv("DB_PORT") ?: 3306),
+            getenv("DB_USERNAME"), getenv("DB_PASSWORD"));
+    exit(0);
+  } catch (Exception $e) {
+    fwrite(STDERR, "  not ready: " . $e->getMessage() . PHP_EOL);
+    exit(1);
+  }'; do
+  sleep 3
 done
+echo "MySQL is ready."
 
 # APP_KEY must be set in .env (see README, step 2)
 if [ -z "${APP_KEY}" ]; then
