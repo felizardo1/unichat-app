@@ -2,10 +2,10 @@ UniChat App - Project: Software Engineering (DLMCSPSE01)
 Mbota Felizardo - Matriculation number 92132688
 
 GitHub repository:
-<GITHUB_URL>
+https://github.com/felizardo1/unichat-app
 
-Application (cloud-hosted):
-<APP_URL>
+Application (cloud-hosted on AWS):
+http://13.63.187.162
 
 Login data:
 Administrator - E-mail: admin@unichat.test   Password: Admin1234!
