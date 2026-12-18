@@ -4,8 +4,8 @@ AI-powered academic chatbot for higher education institutions. Students ask ques
 
 Course project for **Project: Software Engineering (DLMCSPSE01)**, IU International University of Applied Sciences — Mbota Felizardo (92132688).
 
-- **Live application:** <APP_URL>
-- **Repository:** <GITHUB_URL>
+- **Live application:** [http://13.63.187.162](http://13.63.187.162)
+- **Repository:** [<GITHUB_URL>](https://github.com/felizardo1/unichat-app)
 
 ---
 
@@ -34,7 +34,7 @@ The reasoning behind each choice is in `03-Architecture-documentation/UniChat_Ar
 ### 1. Clone the repository
 
 ```bash
-git clone <GITHUB_URL>
+git clone [<GITHUB_URL>](https://github.com/felizardo1/unichat-app)
 cd unichat-app
 ```
 
