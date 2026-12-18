@@ -34,7 +34,7 @@ The reasoning behind each choice is in `03-Architecture-documentation/UniChat_Ar
 ### 1. Clone the repository
 
 ```bash
-git clone [<GITHUB_URL>](https://github.com/felizardo1/unichat-app)
+git clone https://github.com/felizardo1/unichat-app
 cd unichat-app
 ```
 
