@@ -5,7 +5,7 @@ AI-powered academic chatbot for higher education institutions. Students ask ques
 Course project for **Project: Software Engineering (DLMCSPSE01)**, IU International University of Applied Sciences — Mbota Felizardo (92132688).
 
 - **Live application:** [http://13.63.187.162](http://13.63.187.162)
-- **Repository:** [<GITHUB_URL>](https://github.com/felizardo1/unichat-app)
+- **Repository:** https://github.com/felizardo1/unichat-app
 
 ---
 
